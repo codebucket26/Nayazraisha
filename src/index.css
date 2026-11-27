@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --sage-deep: #0d1f16;
+    --sage-mid: #1f3b2b;
+    --sage-soft: #2e543f;
+    --sage-mist: #dff0e5;
+    --cream-base: #fbf6eb;
+    --cream-warm: #f2e6cf;
+    --brass: #8c6220;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #f6efe0;
+    color: #0d1f16;
+  }
+}
+
+@layer utilities {
+  .font-arabic {
+    font-family: 'Amiri', serif;
+  }
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+  .font-script-botanical {
+    font-family: 'Pinyon Script', cursive;
+  }
+  .font-ui {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Warm golden-cream & soft-emerald mandala watercolor backdrop */
+.bg-botanical-linen {
+  background-color: #faf2dc;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(212, 168, 86, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 88% 18%, rgba(44, 122, 78, 0.16) 0%, transparent 44%),
+    radial-gradient(circle at 82% 55%, rgba(212, 162, 74, 0.2) 0%, transparent 46%),
+    radial-gradient(circle at 16% 72%, rgba(44, 122, 78, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 50% 94%, rgba(214, 165, 82, 0.22) 0%, transparent 48%),
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b58e52' stroke-opacity='0.14' stroke-width='0.9'%3E%3Ccircle cx='60' cy='60' r='28'/%3E%3Ccircle cx='60' cy='60' r='16' stroke-dasharray='2 3'/%3E%3Cpath d='M60 22 Q68 38 60 52 Q52 38 60 22 Z M60 98 Q68 82 60 68 Q52 82 60 98 Z M22 60 Q38 68 52 60 Q38 52 22 60 Z M98 60 Q82 68 68 60 Q82 52 98 60 Z'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='120' cy='0' r='22'/%3E%3Ccircle cx='0' cy='120' r='22'/%3E%3Ccircle cx='120' cy='120' r='22'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(155deg, #fbf4e1 0%, #f5edd4 38%, #edf4ea 70%, #f9efda 100%);
+  background-attachment: fixed, fixed, fixed, fixed, fixed, scroll, fixed;
+}
+
+@keyframes gentle-sway {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(-4px);
+  }
+}
+
+@keyframes scroll-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(9px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+.animate-sway {
+  animation: gentle-sway 7s ease-in-out infinite;
+}
+
+.animate-scroll-wheel {
+  animation: scroll-wheel 1.8s ease-in-out infinite;
+}
+
+@keyframes mandala-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-mandala-slow {
+  animation: mandala-spin 95s linear infinite;
+}
+
+.animate-mandala-reverse {
+  animation: mandala-spin 115s linear infinite reverse;
+}
