@@ -156,7 +156,7 @@ export const HeroArchSection: React.FC<HeroArchSectionProps> = ({ isOpened, show
             transition={{ duration: 0.7, delay: 3.0 }}
             className="font-t10-serif text-xs sm:text-sm tracking-wide text-[#6E141A] font-medium leading-relaxed px-2"
           >
-            Masjid Al Ansar, Al Ihsan Campus, DKSC Muloor
+            Masjid Al Ansar, Al Ihsan Campus, DKSC Muloor (Sunnni Center)
           </motion.p>
         </div>
       </div>

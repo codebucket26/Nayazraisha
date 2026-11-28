@@ -53,7 +53,7 @@ export const weddingData = {
       time: '11:00 AM',
       subNote: 'Sunday, 13th December 2026',
       venueName: 'Masjid Al Ansar',
-      addressLine: 'Al Ihsan Campus, DKSC Muloor, Karnataka 574117',
+      addressLine: 'Al Ihsan Campus, DKSC Muloor (Sunnni Center), Karnataka 574117',
       plusCode: '6Q22+8X4',
       googleMapsUrl:
         'https://www.google.com/maps/search/?api=1&query=6Q22%2B8X4+Al+Ihsan+Campus+DKSC+Muloor+Karnataka+574117',
