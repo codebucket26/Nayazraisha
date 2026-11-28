@@ -1,28 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring } from 'motion/react';
-import { BotanicalGateModal } from './components/BotanicalGateModal';
-import { MandalaBackground } from './components/MandalaBackground';
-import { FloatingLeaves } from './components/FloatingLeaves';
+import { BurgundyFloralBackdrop } from './components/BurgundyFloralBackdrop';
+import { EnvelopeIntroGate } from './components/EnvelopeIntroGate';
+import { RedButterflies } from './components/RedButterflies';
 import { HeroArchSection } from './components/HeroArchSection';
-import { CoupleScrollSection } from './components/CoupleScrollSection';
+import { LoveStoryScratchSection } from './components/LoveStoryScratchSection';
 import { HostsAndCoupleSection } from './components/HostsAndCoupleSection';
-import { CountdownBanner } from './components/CountdownBanner';
 import { EventsTimelineSection } from './components/EventsTimelineSection';
-import { BlessingSection } from './components/BlessingSection';
+import { WillYouJoinUsSection } from './components/WillYouJoinUsSection';
+import { CountdownBanner } from './components/CountdownBanner';
 import { FooterSection } from './components/FooterSection';
 import { WeddingMusicPlayer, WeddingMusicPlayerHandle } from './components/WeddingMusicPlayer';
 
 export default function App() {
+  const [hasBegun, setHasBegun] = useState(false);
   const [isOpened, setIsOpened] = useState(false);
   const [showScrollCue, setShowScrollCue] = useState(true);
   const musicPlayerRef = useRef<WeddingMusicPlayerHandle | null>(null);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 26,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const onScroll = () => {
@@ -33,41 +26,35 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-botanical-linen text-[#0D1F16] relative overflow-x-clip">
-      {/* Top Antique-Brass Reading Progress Bar */}
-      <motion.div
-        style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1A4D33] via-[#B8862D] to-[#0D1F16] origin-left z-40"
-      />
+    <div className="min-h-screen relative overflow-x-clip text-[#3B1014]">
+      {/* Fixed Photorealistic Moody Burgundy & Pearl Floral Frame + Gold Border */}
+      <BurgundyFloralBackdrop />
 
-      {/* Full-Page Ornate Golden Mandala Background */}
-      <MandalaBackground />
-
-      {/* Subtle Botanical Outer Frame */}
-      <div className="fixed inset-2 sm:inset-3 border border-[#8C6220]/25 rounded-2xl pointer-events-none z-30" />
-
-      {/* Opening Double-Door Botanical Gate */}
-      <BotanicalGateModal
-        onOpen={() => {
-          setIsOpened(true);
+      {/* Opening Embossed Cream Rose Envelope -> Live Rose-Heart Video Gate */}
+      <EnvelopeIntroGate
+        onBegin={() => {
+          setHasBegun(true);
           musicPlayerRef.current?.startFromUserGesture();
+        }}
+        onComplete={() => {
+          setIsOpened(true);
         }}
       />
 
-      {/* Gentle Floating Eucalyptus Leaves */}
-      <FloatingLeaves active={isOpened} />
+      {/* Animated Fluttering Crimson Monarch Butterflies */}
+      <RedButterflies active={isOpened} />
 
-      {/* Background Wedding Audio Player */}
-      <WeddingMusicPlayer ref={musicPlayerRef} />
+      {/* Background Wedding Song + Top-Right Brushed Gold Music Coin (fades in with Hero) */}
+      <WeddingMusicPlayer ref={musicPlayerRef} showCoin={isOpened} />
 
-      {/* Main Content Flow */}
+      {/* Main Wedding Invitation Flow (matching wedding-t10 video 1:1) */}
       <main className="relative z-20">
         <HeroArchSection isOpened={isOpened} showScrollCue={showScrollCue} />
-        <CoupleScrollSection />
+        <LoveStoryScratchSection />
         <HostsAndCoupleSection />
-        <CountdownBanner />
         <EventsTimelineSection />
-        <BlessingSection />
+        <WillYouJoinUsSection />
+        <CountdownBanner />
         <FooterSection />
       </main>
     </div>

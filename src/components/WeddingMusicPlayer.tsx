@@ -4,6 +4,7 @@ import React, {
   useEffect,
   useImperativeHandle,
   useRef,
+  useState,
 } from 'react';
 
 export interface WeddingMusicPlayerHandle {
@@ -17,7 +18,6 @@ interface YTPlayer {
   unMute: () => void;
   setVolume: (volume: number) => void;
   seekTo: (seconds: number, allowSeekAhead?: boolean) => void;
-  getPlayerState?: () => number;
   destroy: () => void;
 }
 
@@ -47,12 +47,17 @@ declare global {
 
 const FEATURED_YT_ID = 'i4FrcctrqxU';
 
-export const WeddingMusicPlayer = forwardRef<WeddingMusicPlayerHandle>((_, ref) => {
+export const WeddingMusicPlayer = forwardRef<
+  WeddingMusicPlayerHandle,
+  { showCoin?: boolean }
+>(({ showCoin = false }, ref) => {
   const ytContainerRef = useRef<HTMLDivElement | null>(null);
   const ytPlayerRef = useRef<YTPlayer | null>(null);
   const ytReadyRef = useRef(false);
   const hasUserOpenedRef = useRef(false);
   const isAudiblyPlayingRef = useRef(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const isMutedRef = useRef(false);
 
   const playAudibly = useCallback((restart = false) => {
     const player = ytPlayerRef.current;
@@ -62,8 +67,10 @@ export const WeddingMusicPlayer = forwardRef<WeddingMusicPlayerHandle>((_, ref) 
       if (restart) {
         player.seekTo(0, true);
       }
-      player.unMute();
-      player.setVolume(75);
+      if (!isMutedRef.current) {
+        player.unMute();
+        player.setVolume(75);
+      }
       player.playVideo();
       return true;
     } catch {
@@ -85,7 +92,6 @@ export const WeddingMusicPlayer = forwardRef<WeddingMusicPlayerHandle>((_, ref) 
         width: '200',
         videoId: FEATURED_YT_ID,
         playerVars: {
-          // Pre-buffer silently while the "Tap to Open" gate is shown so audio starts instantly on tap
           autoplay: 1,
           mute: 1,
           controls: 0,
@@ -104,26 +110,24 @@ export const WeddingMusicPlayer = forwardRef<WeddingMusicPlayerHandle>((_, ref) 
             if (!mounted) return;
             ytReadyRef.current = true;
             if (hasUserOpenedRef.current) {
-              // User already tapped "Tap to Open" before player finished booting
               event.target.seekTo(0, true);
-              event.target.unMute();
-              event.target.setVolume(75);
+              if (!isMutedRef.current) {
+                event.target.unMute();
+                event.target.setVolume(75);
+              }
               event.target.playVideo();
             } else {
-              // Keep pre-buffering silently until user taps "Tap to Open"
               event.target.mute();
               event.target.playVideo();
             }
           },
           onStateChange: (event) => {
             if (!mounted) return;
-            // 0 = ENDED -> seamlessly loop
             if (event.data === 0) {
               event.target.seekTo(0, true);
               event.target.playVideo();
             }
-            // 1 = PLAYING
-            if (event.data === 1 && hasUserOpenedRef.current) {
+            if (event.data === 1 && hasUserOpenedRef.current && !isMutedRef.current) {
               event.target.unMute();
               event.target.setVolume(75);
               isAudiblyPlayingRef.current = true;
@@ -141,7 +145,6 @@ export const WeddingMusicPlayer = forwardRef<WeddingMusicPlayerHandle>((_, ref) 
         prevReady?.();
         initPlayer();
       };
-      // Poll briefly in case the preloaded script in index.html finished before React mounted
       pollId = window.setInterval(() => {
         if (window.YT?.Player) {
           initPlayer();
@@ -153,10 +156,13 @@ export const WeddingMusicPlayer = forwardRef<WeddingMusicPlayerHandle>((_, ref) 
       }, 100);
     }
 
-    // Safety net for strict mobile browsers: if the first tap happened before YT ready,
-    // ensure the very next touch/click unmutes & starts playback immediately
     const onNextInteraction = () => {
-      if (hasUserOpenedRef.current && !isAudiblyPlayingRef.current && ytReadyRef.current) {
+      if (
+        hasUserOpenedRef.current &&
+        !isAudiblyPlayingRef.current &&
+        !isMutedRef.current &&
+        ytReadyRef.current
+      ) {
         playAudibly(false);
       }
     };
@@ -191,14 +197,55 @@ export const WeddingMusicPlayer = forwardRef<WeddingMusicPlayerHandle>((_, ref) 
     [playAudibly]
   );
 
+  const toggleMute = () => {
+    const next = !isMutedRef.current;
+    isMutedRef.current = next;
+    setIsMuted(next);
+
+    const player = ytPlayerRef.current;
+    if (player && ytReadyRef.current) {
+      try {
+        if (next) {
+          player.mute();
+        } else {
+          player.unMute();
+          player.setVolume(75);
+          player.playVideo();
+        }
+      } catch {
+        // Ignore YT API errors
+      }
+    }
+  };
+
   return (
-    // Keep inside viewport at 200x200 with near-zero opacity so mobile/desktop browsers never throttle it
-    <div
-      aria-hidden="true"
-      className="fixed bottom-0 right-0 w-[200px] h-[200px] overflow-hidden pointer-events-none opacity-[0.001] -z-10"
-    >
-      <div ref={ytContainerRef} />
-    </div>
+    <>
+      {/* In-viewport near-zero opacity player so browsers never throttle audio */}
+      <div
+        aria-hidden="true"
+        className="fixed bottom-0 right-0 w-[200px] h-[200px] overflow-hidden pointer-events-none opacity-[0.001] -z-10"
+      >
+        <div ref={ytContainerRef} />
+      </div>
+
+      {/* Top-Right Brushed Gold Musical Note Coin Button (matching Screenshots 2–10) */}
+      {showCoin && (
+        <button
+          type="button"
+          onClick={toggleMute}
+          aria-label={isMuted ? 'Unmute wedding music' : 'Mute wedding music'}
+          title={isMuted ? 'Unmute music' : 'Mute music'}
+          className="fixed top-4 right-4 sm:top-5 sm:right-5 z-[60] w-9 h-9 sm:w-10 sm:h-10 rounded-full t10-gold-coin flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95"
+        >
+          <span className="relative flex items-center justify-center text-[#1F1209] text-base sm:text-lg font-bold leading-none select-none">
+            &#9834;
+            {isMuted && (
+              <span className="absolute w-5 h-[1.8px] bg-[#78171E] rotate-[-38deg] rounded-full" />
+            )}
+          </span>
+        </button>
+      )}
+    </>
   );
 });
 
