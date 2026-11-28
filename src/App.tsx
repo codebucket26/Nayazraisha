@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BurgundyFloralBackdrop } from './components/BurgundyFloralBackdrop';
 import { EnvelopeIntroGate } from './components/EnvelopeIntroGate';
-import { RedButterflies } from './components/RedButterflies';
+import { FallingVelvetPetals, RedButterflies } from './components/RedButterflies';
 import { HeroArchSection } from './components/HeroArchSection';
 import { LoveStoryScratchSection } from './components/LoveStoryScratchSection';
 import { HostsAndCoupleSection } from './components/HostsAndCoupleSection';
@@ -9,10 +9,10 @@ import { EventsTimelineSection } from './components/EventsTimelineSection';
 import { WillYouJoinUsSection } from './components/WillYouJoinUsSection';
 import { CountdownBanner } from './components/CountdownBanner';
 import { FooterSection } from './components/FooterSection';
+import { SectionFiligreeBridge } from './components/T10Ornaments';
 import { WeddingMusicPlayer, WeddingMusicPlayerHandle } from './components/WeddingMusicPlayer';
 
 export default function App() {
-  const [hasBegun, setHasBegun] = useState(false);
   const [isOpened, setIsOpened] = useState(false);
   const [showScrollCue, setShowScrollCue] = useState(true);
   const musicPlayerRef = useRef<WeddingMusicPlayerHandle | null>(null);
@@ -33,7 +33,6 @@ export default function App() {
       {/* Opening Embossed Cream Rose Envelope -> Live Rose-Heart Video Gate */}
       <EnvelopeIntroGate
         onBegin={() => {
-          setHasBegun(true);
           musicPlayerRef.current?.startFromUserGesture();
         }}
         onComplete={() => {
@@ -41,19 +40,25 @@ export default function App() {
         }}
       />
 
-      {/* Animated Fluttering Crimson Monarch Butterflies */}
+      {/* Softly Drifting Velvet Rose Petals + Fluttering Crimson Monarch Butterflies */}
+      <FallingVelvetPetals active={isOpened} />
       <RedButterflies active={isOpened} />
 
-      {/* Background Wedding Song + Top-Right Brushed Gold Music Coin (fades in with Hero) */}
+      {/* Background Wedding Song + Top-Right Brushed Gold Music Coin */}
       <WeddingMusicPlayer ref={musicPlayerRef} showCoin={isOpened} />
 
-      {/* Main Wedding Invitation Flow (matching wedding-t10 video 1:1) */}
+      {/* Main Wedding Invitation Flow with Animated Ornamental Bridges */}
       <main className="relative z-20">
         <HeroArchSection isOpened={isOpened} showScrollCue={showScrollCue} />
+        <SectionFiligreeBridge variant="blessing" />
         <LoveStoryScratchSection />
+        <SectionFiligreeBridge variant="rings" />
         <HostsAndCoupleSection />
+        <SectionFiligreeBridge variant="rosette" />
         <EventsTimelineSection />
+        <SectionFiligreeBridge variant="rosette" />
         <WillYouJoinUsSection />
+        <SectionFiligreeBridge variant="rosette" />
         <CountdownBanner />
         <FooterSection />
       </main>

@@ -33,7 +33,7 @@ export const CountdownBanner: React.FC = () => {
   ];
 
   return (
-    <section id="countdown" className="py-12 sm:py-20 px-3 sm:px-6 relative z-20 text-center">
+    <section id="countdown" className="py-8 sm:py-12 px-3 sm:px-6 relative z-20 text-center">
       <div className="relative max-w-5xl mx-auto space-y-7 sm:space-y-8">
         <CardButterflyBurst variant="left" />
         <motion.div

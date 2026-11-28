@@ -15,29 +15,47 @@ const CalligraphyReveal: React.FC<{
   startDelay: number;
   className?: string;
 }> = ({ text, active, startDelay, className = '' }) => {
-  const chars = Array.from(text);
+  const words = text.split(' ');
+  let charIndex = 0;
+
   return (
     <span className={`inline-block ${className}`} aria-label={text}>
-      {chars.map((ch, idx) => (
-        <motion.span
-          key={`${ch}-${idx}`}
-          aria-hidden="true"
-          initial={{ opacity: 0, filter: 'blur(6px)', y: 6 }}
-          animate={
-            active
-              ? { opacity: 1, filter: 'blur(0px)', y: 0 }
-              : { opacity: 0, filter: 'blur(6px)', y: 6 }
-          }
-          transition={{
-            duration: 0.55,
-            delay: startDelay + idx * 0.09,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="inline-block whitespace-pre"
-        >
-          {ch}
-        </motion.span>
-      ))}
+      {words.map((word, wIdx) => {
+        const chars = Array.from(word);
+        return (
+          <React.Fragment key={`${word}-${wIdx}`}>
+            <span className="inline-block whitespace-nowrap" aria-hidden="true">
+              {chars.map((ch, cIdx) => {
+                const idx = charIndex++;
+                return (
+                  <motion.span
+                    key={`${ch}-${cIdx}`}
+                    initial={{ opacity: 0, filter: 'blur(6px)', y: 6 }}
+                    animate={
+                      active
+                        ? { opacity: 1, filter: 'blur(0px)', y: 0 }
+                        : { opacity: 0, filter: 'blur(6px)', y: 6 }
+                    }
+                    transition={{
+                      duration: 0.5,
+                      delay: startDelay + idx * 0.045,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="inline-block"
+                  >
+                    {ch}
+                  </motion.span>
+                );
+              })}
+            </span>
+            {wIdx < words.length - 1 && (
+              <span aria-hidden="true" className="inline-block whitespace-pre">
+                {' '}
+              </span>
+            )}
+          </React.Fragment>
+        );
+      })}
     </span>
   );
 };
@@ -56,7 +74,7 @@ export const HeroArchSection: React.FC<HeroArchSectionProps> = ({ isOpened, show
       <div className="h-4" aria-hidden="true" />
 
       {/* Center Minimalist Burgundy & Gold Sequenced Choreography (00:08–00:14 in video) */}
-      <div className="max-w-lg mx-auto my-auto space-y-5 sm:space-y-6">
+      <div className="max-w-xl mx-auto my-auto space-y-5 sm:space-y-6">
         {/* Step 1 (00:08): Bismillah + Warm Gold Invitation Lead */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -85,26 +103,26 @@ export const HeroArchSection: React.FC<HeroArchSectionProps> = ({ isOpened, show
 
         {/* Step 3 (00:10–00:11.5): Letter-by-letter Calligraphy Ink Reveal */}
         <div className="py-1 sm:py-2 space-y-1 sm:space-y-2">
-          <h1 className="font-t10-calligraphy text-6xl sm:text-7xl md:text-[5.25rem] text-[#6E141A] leading-[1.06] font-normal">
+          <h1 className="font-t10-calligraphy text-[2.7rem] sm:text-6xl md:text-7xl text-[#6E141A] leading-[1.12] font-normal">
             <CalligraphyReveal
-              text={weddingData.couple.groomShort}
+              text={weddingData.couple.groom}
               active={isOpened}
-              startDelay={1.2}
+              startDelay={1.15}
             />
           </h1>
           <motion.p
             initial={{ opacity: 0, scale: 0.8 }}
             animate={isOpened ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-            transition={{ duration: 0.55, delay: 1.7 }}
+            transition={{ duration: 0.55, delay: 1.8 }}
             className="font-t10-serif italic text-2xl sm:text-3xl text-[#8C6D32] py-0.5"
           >
             &amp;
           </motion.p>
-          <h2 className="font-t10-calligraphy text-6xl sm:text-7xl md:text-[5.25rem] text-[#6E141A] leading-[1.06] font-normal">
+          <h2 className="font-t10-calligraphy text-[2.7rem] sm:text-6xl md:text-7xl text-[#6E141A] leading-[1.12] font-normal">
             <CalligraphyReveal
-              text={weddingData.couple.brideShort}
+              text={weddingData.couple.bride}
               active={isOpened}
-              startDelay={1.85}
+              startDelay={1.95}
             />
           </h2>
         </div>
@@ -136,9 +154,9 @@ export const HeroArchSection: React.FC<HeroArchSectionProps> = ({ isOpened, show
             initial={{ opacity: 0, y: 10 }}
             animate={isOpened ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
             transition={{ duration: 0.7, delay: 3.0 }}
-            className="font-t10-serif text-xs sm:text-sm tracking-wide text-[#6E141A] font-medium"
+            className="font-t10-serif text-xs sm:text-sm tracking-wide text-[#6E141A] font-medium leading-relaxed px-2"
           >
-            {weddingData.venues[0].venueName}, Muloor
+            Masjid Al Ansar, Al Ihsan Campus, DKSC Muloor
           </motion.p>
         </div>
       </div>

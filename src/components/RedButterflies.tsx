@@ -241,6 +241,66 @@ export const RedButterflies: React.FC<{ active: boolean }> = ({ active }) => {
   );
 };
 
+const VELVET_PETALS = Array.from({ length: 12 }, (_, i) => ({
+  id: i,
+  left: `${8 + ((i * 17) % 84)}%`,
+  size: 11 + (i % 4) * 3,
+  duration: 13 + (i % 5) * 2.4,
+  delay: (i * 1.15) % 9,
+  sway: ((i % 2 === 0 ? 1 : -1) * (24 + (i % 3) * 14)),
+}));
+
+/**
+ * Softly drifting crimson velvet rose petals & subtle golden dust motes across the page
+ * so open vertical spaces always feel romantic and alive.
+ */
+export const FallingVelvetPetals: React.FC<{ active: boolean }> = ({ active }) => {
+  if (!active) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none z-10 overflow-hidden select-none"
+    >
+      {VELVET_PETALS.map((p) => (
+        <motion.svg
+          key={p.id}
+          width={p.size}
+          height={p.size * 1.25}
+          viewBox="0 0 24 30"
+          style={{ left: p.left, top: '-5%' }}
+          animate={{
+            y: ['0vh', '108vh'],
+            x: [0, p.sway, -p.sway * 0.6, p.sway * 0.4],
+            rotate: [0, 120, 240, 360],
+            opacity: [0, 0.55, 0.5, 0],
+          }}
+          transition={{
+            duration: p.duration,
+            delay: p.delay,
+            repeat: Infinity,
+            ease: 'linear',
+          }}
+          className="absolute"
+        >
+          <path
+            d="M12 2 C19 6 23 15 18 24 C14 29 8 28 5 23 C1 15 5 6 12 2 Z"
+            fill="#8E161E"
+            fillOpacity="0.65"
+          />
+          <path
+            d="M12 5 C14 12 13 20 10 25"
+            stroke="#5A0B10"
+            strokeWidth="0.8"
+            strokeOpacity="0.45"
+            fill="none"
+          />
+        </motion.svg>
+      ))}
+    </div>
+  );
+};
+
 interface CardFlightSpec {
   id: number;
   size: number;

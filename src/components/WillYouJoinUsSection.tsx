@@ -16,7 +16,7 @@ export const WillYouJoinUsSection: React.FC = () => {
   };
 
   return (
-    <section id="rsvp" className="py-14 sm:py-22 px-3 sm:px-6 relative z-20">
+    <section id="rsvp" className="py-8 sm:py-12 px-3 sm:px-6 relative z-20">
       <div className="relative max-w-5xl mx-auto space-y-7 sm:space-y-8">
         <CardButterflyBurst variant="right" />
         {/* Section Heading matching 00:34–00:39 in video */}

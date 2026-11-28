@@ -19,7 +19,7 @@ export const EventsTimelineSection: React.FC = () => {
   ];
 
   return (
-    <section id="events-venues" className="py-14 sm:py-22 px-3 sm:px-6 relative z-20 space-y-20 sm:space-y-24">
+    <section id="events-venues" className="py-8 sm:py-12 px-3 sm:px-6 relative z-20 space-y-14 sm:space-y-16">
       {/* PART 1: Unstacking Dark Espresso-Burgundy Events Timeline Bars (00:29–00:31 in video) */}
       <div className="max-w-5xl mx-auto space-y-7 sm:space-y-8">
         <motion.div

@@ -36,7 +36,7 @@ const COUPLE_HEARTS: FloatingHeartSpec[] = [
 
 export const HostsAndCoupleSection: React.FC = () => {
   return (
-    <section id="meet-the-couple" className="py-14 sm:py-22 px-3 sm:px-6 relative z-20 overflow-hidden">
+    <section id="meet-the-couple" className="py-8 sm:py-12 px-3 sm:px-6 relative z-20 overflow-hidden">
       <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10 relative">
         {/* Delicate Floating Solid & Outlined Hearts Overlay (matching 00:24–00:25 in video) */}
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-30 overflow-visible">
@@ -172,7 +172,7 @@ export const HostsAndCoupleSection: React.FC = () => {
                 D/O
               </p>
               <p className="font-t10-body text-sm sm:text-base text-[#3D2E2E] font-medium leading-snug">
-                Mr. Ismail K.A Kannangar
+                Mrs. & Mr. Ismail K.A Kannangar
               </p>
               <p className="inline-flex items-center justify-center gap-1 font-t10-body italic text-xs sm:text-sm text-[#6E141A] pt-0.5">
                 <MapPin className="w-3 h-3 text-[#78171E] shrink-0" />

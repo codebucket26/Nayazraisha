@@ -183,8 +183,8 @@ export const LoveStoryScratchSection: React.FC = () => {
   };
 
   return (
-    <section id="love-story" className="py-16 sm:py-24 px-4 relative z-20 text-center">
-      <div className="max-w-xl mx-auto space-y-14 sm:space-y-16">
+    <section id="love-story" className="py-8 sm:py-12 px-4 relative z-20 text-center">
+      <div className="max-w-xl mx-auto space-y-10 sm:space-y-12">
         {/* Top "A Love Story / Two Hearts, One Celebration" Block */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
