@@ -45,7 +45,7 @@ declare global {
   }
 }
 
-const FEATURED_YT_ID = 'BEYlBLAa7qI';
+const FEATURED_YT_ID = 'i4FrcctrqxU';
 
 export const WeddingMusicPlayer = forwardRef<
   WeddingMusicPlayerHandle,
