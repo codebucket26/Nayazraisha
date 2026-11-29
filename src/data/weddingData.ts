@@ -55,8 +55,7 @@ export const weddingData = {
       venueName: 'Masjid Al Ansar',
       addressLine: 'Al Ihsan Campus, DKSC Muloor (Sunnni Center), Karnataka 574117',
       plusCode: '6Q22+8X4',
-      googleMapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=6Q22%2B8X4+Al+Ihsan+Campus+DKSC+Muloor+Karnataka+574117',
+      googleMapsUrl: 'https://maps.app.goo.gl/iXrreVXARugni6og9',
       embedQuery: '6Q22+8X4, Al Ihsan Campus, Muloor, Karnataka 574117',
     },
     {
